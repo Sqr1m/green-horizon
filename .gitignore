@@ -1,0 +1,16 @@
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+/.pytest_cache/
+/.env*
+!/.env.example
+/.artifacts/
+/.test-output/
+/assignment-materials/
+/data/*
+!/data/.gitkeep
+*.pdf
+!/presentation/Green-Horizon-Presentation.pdf
+*.log
+.DS_Store

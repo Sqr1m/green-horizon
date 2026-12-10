@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070e0b">
+  <meta name="description" content="An interactive Green Horizon project presentation for Metropolia Software 2.">
+  <title>Green Horizon · Project Presentation</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/chrome.css">
+  <link rel="stylesheet" href="css/slides.css">
+  <script type="module" src="js/engine.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript">Enable JavaScript to run the presentation, or open the PDF backup in the presentation folder.</p></noscript>
+  <main id="audience" class="audience" aria-label="Green Horizon presentation" hidden>
+    <div id="frame" class="presentation-frame"><div id="slides" class="slide-stage"></div></div>
+
+    <header class="top-controls controls" aria-label="Presentation tools">
+      <a class="deck-mark" href="./" aria-label="Green Horizon presentation home">
+        <img src="assets/mark.svg" width="19" height="19" alt=""><span>Green Horizon</span>
+      </a>
+      <div class="tool-buttons">
+        <button id="open-presenter" class="tool" type="button" title="Presenter view (P)">Presenter</button>
+        <button id="show-overview" class="tool" type="button" title="Slide overview (O)">Overview</button>
+        <button id="toggle-fullscreen" class="tool" type="button" aria-pressed="false" title="Fullscreen (F)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Fullscreen</span>
+        </button>
+        <button id="show-help" class="tool tool-help" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (H)">?</button>
+      </div>
+    </header>
+
+    <footer class="bottom-controls controls" aria-label="Slide navigation">
+      <div class="slide-position" aria-live="polite" aria-atomic="true"><strong id="slide-current">01</strong><span aria-hidden="true"> / </span><span id="slide-total">15</span></div>
+      <div id="deck-progress" class="deck-progress" aria-label="Jump to a slide"></div>
+      <div class="transport">
+        <button id="previous-slide" class="tool transport-arrow" type="button" aria-label="Previous slide" title="Previous slide (← or Page Up)">←</button>
+        <button id="next-slide" class="tool transport-arrow" type="button" aria-label="Next slide" title="Next slide (→ or Page Down)">→</button>
+      </div>
+    </footer>
+    <p id="control-status" class="visually-hidden" role="status" aria-live="polite"></p>
+  </main>
+
+  <section id="welcome" class="welcome" aria-labelledby="welcome-title" hidden>
+    <div class="welcome-art" aria-hidden="true"></div>
+    <div class="welcome-inner">
+      <img src="assets/mark.svg" class="welcome-mark" width="42" height="42" alt="">
+      <p class="welcome-course">Metropolia · Software 2</p>
+      <h1 id="welcome-title">Green<span>Horizon</span></h1>
+      <div class="welcome-actions">
+        <button id="start-presentation" class="primary-control" type="button">Start Presentation <span aria-hidden="true">↗</span></button>
+        <button id="start-without-intro" class="quiet-control" type="button">Skip opening cinematic</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="opening-sequence" class="opening-sequence" aria-label="Opening cinematic" hidden>
+    <div id="opening-city" class="opening-city" aria-hidden="true"></div>
+    <canvas id="opening-particles" aria-hidden="true"></canvas>
+    <div class="opening-titles">
+      <p id="opening-mantra" class="opening-mantra">The future is built by our decisions.</p>
+      <div id="opening-name" class="opening-name">Green Horizon</div>
+      <p id="opening-subtitle" class="opening-subtitle">Build a better city. Shape a sustainable future.<br><small>Metropolia University of Applied Sciences · Software 2</small></p>
+    </div>
+    <button id="skip-intro" class="quiet-control skip-intro" type="button">Skip intro <span aria-hidden="true">→</span></button>
+  </section>
+
+  <div id="black-screen" class="black-screen" role="button" tabindex="0" aria-label="Return from black screen" hidden></div>
+
+  <dialog id="overview" class="deck-dialog overview" aria-labelledby="overview-title">
+    <div class="dialog-heading"><h2 id="overview-title">Slide overview</h2><button class="tool close-dialog" type="button" data-close-dialog aria-label="Close overview">×</button></div>
+    <div id="overview-grid" class="overview-grid"></div>
+    <form id="jump-form" class="jump-form">
+      <label for="jump-input">Slide number</label><input id="jump-input" type="number" min="1" max="15" required inputmode="numeric">
+      <button class="primary-control" type="submit">Go to slide</button>
+    </form>
+  </dialog>
+
+  <dialog id="help" class="deck-dialog help" aria-labelledby="help-title">
+    <div class="dialog-heading"><h2 id="help-title">Keyboard shortcuts</h2><button class="tool close-dialog" type="button" data-close-dialog aria-label="Close help">×</button></div>
+    <dl class="shortcut-list">
+      <div><dt>Next or previous slide</dt><dd><kbd>←</kbd> <kbd>→</kbd> or <kbd>PgUp</kbd> <kbd>PgDn</kbd></dd></div>
+      <div><dt>Next or previous reveal</dt><dd><kbd>↑</kbd> <kbd>↓</kbd></dd></div>
+      <div><dt>Next reveal or slide</dt><dd><kbd>Space</kbd></dd></div>
+      <div><dt>First or last slide</dt><dd><kbd>Home</kbd> <kbd>End</kbd></dd></div>
+      <div><dt>Fullscreen</dt><dd><kbd>F</kbd></dd></div>
+      <div><dt>Close or exit fullscreen</dt><dd><kbd>Esc</kbd></dd></div>
+      <div><dt>Slide overview</dt><dd><kbd>O</kbd></dd></div>
+      <div><dt>Presenter view</dt><dd><kbd>P</kbd></dd></div>
+      <div><dt>Black screen</dt><dd><kbd>B</kbd></dd></div>
+      <div><dt>Replay current slide</dt><dd><kbd>R</kbd></dd></div>
+      <div><dt>Open help</dt><dd><kbd>H</kbd></dd></div>
+    </dl>
+    <p id="presenter-fallback-help" class="presenter-status" hidden>The presenter window could not open. You can show the notes here when this screen is private.</p>
+    <div class="help-footer">
+      <button id="toggle-motion" class="tool" type="button" aria-pressed="false">Simplified motion</button>
+      <button id="inline-presenter" class="tool" type="button">Presenter view on this screen</button>
+    </div>
+  </dialog>
+
+  <dialog id="presenter-inline-dialog" class="deck-dialog inline-presenter" aria-labelledby="inline-presenter-title">
+    <div class="dialog-heading"><h2 id="inline-presenter-title">Presenter view</h2><button class="tool close-dialog" type="button" data-close-dialog aria-label="Close presenter view">×</button></div>
+    <div id="inline-presenter-body"></div>
+  </dialog>
+
+  <main id="presenter-window" class="presenter-window" aria-label="Presenter window" hidden></main>
+</body>
+</html>

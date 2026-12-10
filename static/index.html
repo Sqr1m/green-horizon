@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a15">
+  <meta name="description" content="Guide a riverside city toward a sustainable future in twelve turns.">
+  <title>Green Horizon</title>
+  <link rel="icon" href="/static/assets/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script type="module" src="/static/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" id="brand-home" href="/" aria-label="Green Horizon main menu">
+        <img src="/static/assets/leaf.svg" width="38" height="38" alt="">
+        <span>GREEN <strong>HORIZON</strong></span>
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <button id="how-to-play" class="nav-button" type="button">How to play</button>
+        <button id="about" class="nav-button" type="button">About</button>
+        <button id="game-menu" class="nav-button nav-outline" type="button" hidden>Menu</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section id="menu" class="menu" aria-labelledby="menu-title">
+      <div class="hero">
+        <div class="hero-scenery" aria-hidden="true">
+          <canvas id="hero-city" width="1100" height="750"></canvas>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="signal"></span>Sustainable city simulator</p>
+          <h1 id="menu-title" tabindex="-1">Green<br>Horizon<span>.</span></h1>
+          <p class="tagline">Build a better city.<br>Shape a sustainable future.</p>
+          <div class="hero-controls">
+            <button id="continue-game" class="button button-primary" type="button" hidden>Continue Game <span aria-hidden="true">→</span></button>
+            <button id="new-game" class="button button-primary" type="button">New Game <span aria-hidden="true">→</span></button>
+          </div>
+          <p id="menu-note" class="muted small">12 turns to transform your city.</p>
+        </div>
+      </div>
+      <div class="overview-grid" aria-label="Game overview">
+        <article class="overview-card">
+          <span class="overview-icon" data-icon="solar" aria-hidden="true"></span>
+          <div><h2>Choose what to build</h2><p>Invest in clean energy, transit, parks, and more.</p></div>
+        </article>
+        <article class="overview-card">
+          <span class="overview-icon" data-icon="transport" aria-hidden="true"></span>
+          <div><h2>Balance competing needs</h2><p>Fund growth while reducing pollution and keeping residents happy.</p></div>
+        </article>
+        <article class="overview-card">
+          <span class="overview-icon" data-icon="park" aria-hidden="true"></span>
+          <div><h2>Meet the 12-turn targets</h2><p>Watch your decisions change the city and see how it scores.</p></div>
+        </article>
+      </div>
+    </section>
+    <section id="game" class="game" aria-labelledby="game-title" hidden>
+      <div class="game-intro">
+        <div>
+          <p class="eyebrow"><span class="signal"></span>City management</p>
+          <h1 id="game-title" tabindex="-1">City overview</h1>
+        </div>
+        <div class="turn-panel">
+          <div class="turn-copy"><span>Turn</span><strong><span id="turn-number">1</span> <small>/ <span id="max-turns">12</span></small></strong></div>
+          <div id="turn-progress" class="turn-progress" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="metrics" aria-label="City indicators">
+        <article class="metric" id="metric-budget" data-kind="budget">
+          <div class="metric-label"><span data-icon="budget" aria-hidden="true"></span><h2>Budget</h2></div>
+          <strong data-value></strong><div class="metric-target" data-target></div>
+        </article>
+        <article class="metric" id="metric-environment" data-kind="environment">
+          <div class="metric-label"><span data-icon="park" aria-hidden="true"></span><h2>Environment</h2></div>
+          <strong data-value></strong><div class="metric-target" data-target></div>
+        </article>
+        <article class="metric" id="metric-happiness" data-kind="happiness">
+          <div class="metric-label"><span data-icon="community" aria-hidden="true"></span><h2>Happiness</h2></div>
+          <strong data-value></strong><div class="metric-target" data-target></div>
+        </article>
+        <article class="metric" id="metric-energy" data-kind="energy">
+          <div class="metric-label"><span data-icon="efficiency" aria-hidden="true"></span><h2>Energy</h2></div>
+          <strong data-value></strong><div class="metric-target" data-target></div>
+        </article>
+        <article class="metric" id="metric-pollution" data-kind="pollution">
+          <div class="metric-label"><span data-icon="industry" aria-hidden="true"></span><h2>Pollution</h2></div>
+          <strong data-value></strong><div class="metric-target" data-target></div>
+        </article>
+      </div>
+      <div class="city-layout">
+        <div class="city-main">
+          <section class="panel map-panel" aria-labelledby="map-title">
+            <div class="panel-header">
+              <h2 id="map-title">City map</h2>
+              <button id="toggle-trends" class="button button-outline small-button" type="button" aria-controls="trends" aria-expanded="false">Show trends</button>
+            </div>
+            <div class="map-stage">
+              <canvas id="city-canvas" width="1100" height="750" role="img" aria-label="City map" aria-describedby="map-summary"></canvas>
+              <div class="map-label" aria-hidden="true"><span class="signal"></span>Riverside</div>
+            </div>
+            <p class="map-summary small muted" id="map-summary"></p>
+            <section id="trends" class="trends" aria-labelledby="trends-title" hidden>
+              <h3 id="trends-title">Indicators by completed turn</h3>
+              <div id="trend-chart"></div>
+              <details><summary>View data table</summary><div id="trend-table"></div></details>
+            </section>
+          </section>
+          <section class="panel history-panel" aria-labelledby="history-title">
+            <div class="panel-header">
+              <h2 id="history-title">City journal</h2><span id="history-count" class="muted small"></span>
+            </div>
+            <ol id="game-history" class="history-list" aria-label="Latest city decisions and events"></ol>
+          </section>
+        </div>
+        <section class="panel projects" aria-labelledby="projects-title">
+          <div class="panel-header">
+            <div><h2 id="projects-title">City projects</h2><p id="actions-remaining" class="muted small" aria-live="polite"></p></div>
+            <span class="project-header-icon" data-icon="projects" aria-hidden="true"></span>
+          </div>
+          <div id="action-list" class="action-list"></div>
+          <div class="turn-footer">
+            <button id="end-turn" class="button button-primary" type="button">End Turn <span aria-hidden="true">→</span></button>
+            <p class="muted small">Collect income and advance the city.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section id="result" class="result" aria-labelledby="result-title" hidden>
+      <div class="result-card panel">
+        <span class="result-icon" data-icon="park" aria-hidden="true"></span>
+        <p class="eyebrow">City report</p>
+        <h1 id="result-title" tabindex="-1"></h1>
+        <p id="result-reason" class="result-reason"></p>
+        <div class="score-card"><span>Final score</span><strong id="result-score"></strong></div>
+        <dl id="result-stats" class="result-stats"></dl>
+        <details><summary>Project statistics</summary><ul id="result-actions"></ul></details>
+        <div class="result-controls">
+          <button id="play-again" class="button button-primary" type="button">Play Again <span aria-hidden="true">→</span></button>
+          <button id="back-to-menu" class="button button-outline" type="button">Back to Menu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell"><span>Green Horizon</span><span>Inspired by UN Sustainable Development Goal 11</span></div>
+  </footer>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <form method="dialog" class="dialog-close"><button type="submit" class="close-button" aria-label="Close How to play">×</button></form>
+    <h2 id="help-title">How to play</h2>
+    <p>Guide a riverside city through 12 turns. Choose up to two projects per turn and select <strong>End Turn</strong> to collect income and advance.</p>
+    <ol class="guide-list">
+      <li><strong>Choose projects.</strong> Check the budget, indicator effects, and SDG on each card. Industry adds money at an environmental cost.</li>
+      <li><strong>Learn from the city journal.</strong> It records decisions, end-of-turn changes and unexpected events.</li>
+      <li><strong>Finish with a balanced city.</strong> Aim for Environment 75% or higher, Happiness 70% or higher, Energy 65% or higher and Pollution 30% or lower. Keep the budget at zero or higher.</li>
+    </ol>
+    <p>Keep this browser to continue your save. Hosting restarts can clear a saved game.</p>
+  </dialog>
+  <dialog id="about-dialog" aria-labelledby="about-title">
+    <form method="dialog" class="dialog-close"><button type="submit" class="close-button" aria-label="Close About">×</button></form>
+    <h2 id="about-title">About Green Horizon</h2>
+    <p>A browser-based strategy game created as an educational project for Metropolia’s Software 2 course.</p>
+    <dl class="guide-list sdg-list">
+      <div><dt>7 · Affordable and Clean Energy</dt><dd>Solar projects and efficiency upgrades improve energy security.</dd></div>
+      <div><dt>11 · Sustainable Cities and Communities</dt><dd>Transit, public parks, and community programs support a livable city.</dd></div>
+      <div><dt>12 · Responsible Consumption and Production</dt><dd>Recycling cuts pollution and improves the environment.</dd></div>
+      <div><dt>13 · Climate Action</dt><dd>Lower pollution and stronger energy resilience help the city manage climate-related events.</dd></div>
+    </dl>
+  </dialog>
+  <dialog id="menu-dialog" aria-labelledby="game-menu-title">
+    <form method="dialog" class="dialog-close"><button type="submit" class="close-button" aria-label="Close game menu">×</button></form>
+    <h2 id="game-menu-title">Game menu</h2>
+    <p>Your current game is saved on the server.</p>
+    <div class="dialog-actions">
+      <button id="menu-keep-save" class="button button-primary" type="button">Return to Main Menu</button>
+      <button id="reset-game" class="button button-outline" type="button">Reset Game</button>
+    </div>
+  </dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <form method="dialog" class="dialog-close"><button type="submit" class="close-button" aria-label="Cancel game reset">×</button></form>
+    <h2 id="reset-title">Reset this game?</h2>
+    <p>This clears your saved city and returns you to the main menu.</p>
+    <div class="dialog-actions">
+      <form method="dialog"><button class="button button-outline" type="submit">Keep Playing</button></form>
+      <button id="confirm-reset" class="button button-danger" type="button">Clear Save</button>
+    </div>
+  </dialog>
+  <dialog id="new-dialog" aria-labelledby="new-title">
+    <form method="dialog" class="dialog-close"><button type="submit" class="close-button" aria-label="Cancel starting a new game">×</button></form>
+    <h2 id="new-title">Start a new game?</h2>
+    <p>A new city will replace your current save.</p>
+    <div class="dialog-actions">
+      <form method="dialog"><button class="button button-outline" type="submit">Keep Save</button></form>
+      <button id="confirm-new" class="button button-primary" type="button">Start New Game</button>
+    </div>
+  </dialog>
+</body>
+</html>

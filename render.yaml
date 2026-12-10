@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: green-horizon
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 app:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: GREEN_HORIZON_SECURE_COOKIE
+        value: "1"
